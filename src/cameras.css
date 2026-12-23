@@ -1,0 +1,31 @@
+.cam-wall{background:#0c1525;color:#ebf5ff;border-radius:12px;padding:0 10px 10px;overflow:hidden;display:flex;flex-direction:column}
+.cam-head{padding:10px 6px;font-size:13px}
+.cam-head .row{gap:6px}
+.cam-label{font-weight:600;margin-right:10px}
+.cam-wall button,.cam-placeholder button{height:30px;min-width:30px;padding:0 7px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#bccbe0}
+.cam-wall button:hover,.cam-wall button.sel{color:#fff;background:#295acd}
+.cam-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(var(--cols),minmax(0,1fr));gap:4px;height:min(52vw,56vh);min-height:250px}
+.cam-wall:fullscreen{padding:0 8px 8px}
+.cam-wall:fullscreen .cam-grid{height:auto;flex:1}
+.cam-tile,.cam-empty,.cam-feed{background:#070e18;position:relative;min-width:0;overflow:hidden}
+.cam-empty,.cam-placeholder{display:flex;align-items:center;justify-content:center;color:#66768d}
+.cam-feed,.cam-placeholder{width:100%;height:100%}
+.cam-feed img{display:block;width:100%;height:100%;object-fit:contain}
+.cam-placeholder{position:absolute;inset:0;flex-direction:column;gap:8px;color:#a5b6cb;font-size:13px;padding:8px;text-align:center}
+.cam-bottom,.cam-caption{position:absolute;left:0;right:0;padding:8px 12px;font-size:13px}
+.cam-caption{top:0;background:linear-gradient(#020a16d9,transparent);display:flex;align-items:center;gap:10px;overflow:hidden;white-space:nowrap;pointer-events:none}
+.cam-caption span,.cam-caption small{font:12px Consolas,"Microsoft YaHei";color:#67eef1}
+.cam-bottom{bottom:0;background:linear-gradient(transparent,#020a16da);gap:4px;flex-wrap:nowrap}
+.cam-bottom>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cam-bottom .row{flex-wrap:nowrap;gap:3px}
+.cam-bottom button{background:#06172690;color:white}
+.cam-welcome{padding:80px 24px}
+.cam-welcome svg{color:#4476c7}
+.cam-welcome h3{margin:16px 0 6px;color:var(--ink)}
+@media(max-width:640px){
+  .cam-wall:not(:fullscreen) .cam-grid{height:auto;min-height:0;grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:auto}
+  .cam-wall:not(:fullscreen) .cam-tile{aspect-ratio:16/10}
+  .cam-wall:not(:fullscreen) .cam-empty{display:none}
+  .cam-wall:fullscreen .cam-caption,.cam-wall:fullscreen .cam-bottom{font-size:11px;padding:3px}
+  .cam-wall:fullscreen .cam-caption span,.cam-wall:fullscreen .cam-bottom>span{display:none}
+}

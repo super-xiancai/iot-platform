@@ -1,0 +1,42 @@
+.ota-summary{padding:22px;display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:20px}
+.ota-summary>div{display:flex;align-items:center;gap:14px;min-width:0}
+.ota-summary>div+div{border-left:1px solid var(--line);padding-left:24px}
+.ota-summary>div>div{flex:1;min-width:0}
+.ota-summary .ota-icon{width:44px;height:44px;display:grid;place-items:center;background:#eaf2ff;color:var(--blue);border-radius:12px;flex-shrink:0}
+.ota-summary>div:nth-child(2) .ota-icon{background:#e5faf1;color:#078865}
+.ota-summary>div:nth-child(3) .ota-icon{background:#f0edfe;color:#7250cb}
+.ota-summary>div>div>span{display:block;color:var(--muted);font-size:13px}
+.ota-summary strong{font-size:23px;font-weight:650}
+.ota-summary small{color:var(--muted);white-space:nowrap}
+.ota progress{width:74px;max-width:100%;height:7px;display:block;accent-color:var(--blue);border:0;border-radius:7px;overflow:hidden}
+.ota-summary progress{width:100%;max-width:220px;margin-top:6px}
+.ota progress::-webkit-progress-bar{background:#e7eefb}
+.ota progress::-webkit-progress-value{background:var(--blue)}
+.ota-file{padding:24px 12px;border-radius:10px;background:#f7faff;border:1px dashed #a8c5f6;align-items:center;text-align:center;cursor:pointer}
+.ota-file svg{color:var(--blue)}
+.ota-file span{font-size:12px;color:var(--muted)}
+.ota-file input[type=file]{height:auto;padding:0;background:none;border:0;max-width:270px;font-size:13px}
+.ota-file input::file-selector-button{background:#e2eeff;color:#1753ce;cursor:pointer;padding:7px 12px;border:0;border-radius:6px}
+.ota-digest{font-size:13px;overflow-wrap:anywhere}
+.ota-digest code{display:block;padding:8px 10px;background:#f4f7fb;border-radius:7px;font:13px/1.6 Consolas,monospace}
+.ota-targets{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.ota-targets p{padding:20px;color:var(--muted);font-size:13px}
+.ota-review .ota-targets{margin-top:8px}
+.ota-targets label,.ota-confirm{display:flex;flex-direction:row;align-items:center;gap:10px;cursor:pointer;overflow-wrap:anywhere}
+.ota-targets label,.ota-targets .between{padding:10px 12px}
+.ota-targets label:hover{background:#f4f8ff}
+.ota-targets>*+*{border-top:1px solid var(--line)}
+.ota-targets span:first-of-type{flex:1;min-width:0;overflow-wrap:anywhere}
+.ota-targets input,.ota-confirm input{width:16px;height:16px;flex-shrink:0;margin:0}
+.ota-confirm{font-size:13px}
+@media(max-width:930px){
+  .ota-summary{padding:15px;gap:10px}
+  .ota-summary>div+div{padding-left:14px}
+  .ota-summary .ota-icon{display:none}
+}
+@media(max-width:580px){
+  .ota-summary{grid-template-columns:1fr 1fr}
+  .ota-summary>div:last-child{grid-column:1/-1;border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:10px}
+  .ota-summary progress{max-width:none}
+  .ota-summary strong{font-size:20px}
+}

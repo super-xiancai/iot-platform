@@ -1,0 +1,27 @@
+{
+  "name": "linkfield-iot",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "build": "vite build",
+    "test": "node --test tests/*.test.js",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "aedes": "^2.1.0",
+    "express": "^5.3.0",
+    "lucide-react": "^1.94.0",
+    "mqtt": "^5.18.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "serialport": "^13.0.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}

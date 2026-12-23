@@ -1,0 +1,14 @@
+node_modules/
+data/
+dist/
+.env
+*.db*
+*.log
+backups/
+
+.env.*
+*.key
+*.pem
+*.webm
+*.part
+/tools/ffmpeg.exe

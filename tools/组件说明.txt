@@ -1,0 +1,10 @@
+内置视频转换程序
+ffmpeg.exe 为 FFmpeg 9.0.2 essentials（Gyan 构建，GPL v3 或更高版本），从官方 PyPI 同哈希的 imageio-ffmpeg 0.8.2 Windows x64 wheel 提取，未修改程序。仅用于本机运行，独立子进程调用。
+wheel 文件 imageio_ffmpeg-0.8.2-py3-none-win_amd64.whl
+wheel SHA-256 c5d528e1daa9c17c71d7a600c31e1a0983ca739a20dd014159b2b7431b0b1ea7
+项目 https://ffmpeg.org/
+源代码 https://ffmpeg.org/download.html
+构建 https://www.gyan.dev/ffmpeg/builds/
+来源 https://pypi.org/project/imageio-ffmpeg/0.8.2/
+imageio-ffmpeg 的许可见 imageio-ffmpeg-LICENSE。FFmpeg 许可信息可通过 tools\ffmpeg.exe -L 查看。
+可通过 FFMPEG_PATH 指定你维护的 FFmpeg。若分发本软件，请先核对所含外部组件及其许可证和对应源码要求。

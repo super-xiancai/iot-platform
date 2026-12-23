@@ -1,0 +1,25 @@
+.rc-summary{gap:24px}
+.rc-summary>div{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.rc-summary svg{color:var(--blue)}
+.rc-summary strong{color:var(--ink);font-weight:600;font-size:20px}
+.rc-stop.link{color:#c43748}
+.rc-hint{font-size:12px;color:var(--muted);line-height:1.8}
+.rc-page .ops-filters input[type=date]{width:150px}
+.rc-page .rc-download{text-decoration:none}
+.rc-events{display:grid;gap:8px;max-height:190px;overflow-y:auto}
+.rc-events button{text-align:left;background:#f7f9fd;padding:8px;border-radius:6px}
+.rc-events button:hover{background:#eff5ff}
+.rc-events button svg:first-child{color:#d17a19}
+.rc-events button svg:last-child{margin-left:auto;color:var(--blue)}
+.rc-player video{width:100%;max-height:52vh;aspect-ratio:16/9;background:#08131f;border-radius:8px}
+.rc-player .rc-download{text-decoration:none}
+.rc-presets button[aria-pressed=true]{background:#eff5ff;color:var(--blue);border-color:#9bbcff}
+.cam-caption .rc-indicator{color:#fff;background:#b81e36;padding:3px 6px;border-radius:4px;font-size:11px}
+@media(max-width:680px){
+  .rc-summary{gap:8px 18px}
+  .rc-summary>div{gap:6px}
+  .rc-summary strong{font-size:17px}
+  .rc-page .ops-filters input[type=date]{width:100%}
+  .rc-presets{gap:6px}
+  .rc-presets button{flex:1}
+}
