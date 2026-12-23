@@ -1,17 +1,48 @@
 # 物联网平台
 
-本地单机版本 0.3，面向内部试用。首次使用参阅《使用说明.txt》。前端为 React 和 Vite，后端为 Node.js 24、Express、内置 SQLite 和 Aedes MQTT。已编译的页面在 dist 中。静态文件和业务接口共用一个 HTTP 服务。
+一套可在 Windows 本机运行的物联网平台，用于集中查看设备状态、采集工业数据、配置联动告警和回看现场录像。内置模拟车间、Modbus TCP 模拟从站和视频测试图，无需连接现场设备即可体验主要功能。
 
-## 开发与验证
+**当前版本 v0.3.0** · React + Vite · Node.js 24 + Express · SQLite · Aedes MQTT
 
-在项目目录使用 PowerShell。当前机器已安装依赖。全新检出时先执行 npm.cmd ci。
+![模拟车间的温湿度联动规则编辑器](docs/images/flows.png)
+
+## 快速启动
+
+安装 Git 和 Node.js 24 或更高版本，在 PowerShell 中执行以下命令。
 
 ```powershell
-Set-Location -LiteralPath 'D:\物联网平台'
-npm.cmd test
+git clone https://github.com/super-xiancai/iot-platform.git
+Set-Location iot-platform
+npm.cmd ci
 npm.cmd run build
 npm.cmd start
 ```
+
+打开 [本机管理页面](http://127.0.0.1:8787)，首次访问时创建管理员账号，密码至少 10 个字符。没有预设密码。以后可直接双击「启动平台.cmd」，停止服务可按 Ctrl+C 或双击「停止平台.cmd」。
+
+**视频功能需要额外安装 FFmpeg。** 仓库未包含该程序。将支持 MJPEG 和 libvpx 的 FFmpeg 放在 `tools/ffmpeg.exe`，或在启动前设置环境变量 `FFMPEG_PATH` 指向可执行文件。详见[组件说明](tools/组件说明.txt)。
+
+## 第一次体验
+
+1. 创建管理员时保留「加载模拟车间数据」，在「平台总览」查看在线设备和告警。模拟数据也会计入统计。
+2. 进入「规则编排」，选择「载入模拟示例 → 试算」。输入温度 32 ℃、湿度 55%，再将温度改为 28 ℃，观察判断结果。试算不会下发指令。
+3. 进入「组态大屏」，选择供水工艺模板，点击「编辑模板」，将一个数值组件绑定到模拟设备的温度属性，保存后全屏查看。
+4. 安装 FFmpeg 后，在「视频监控」选择「本机测试 → 保存并预览」。录制 15 秒后到「录像回放」查看片段。
+
+## 功能与文档
+
+| 模块 | 能做什么 |
+| --- | --- |
+| [MQTT](docs/MQTT.md) 与 [HTTP](docs/HTTP.md) | 定义产品物模型，注册设备，上报遥测，查询历史曲线，导出 CSV，下发指令并接收回执 |
+| [Modbus 采集](docs/Modbus.md) | 配置 TCP 或串口 RTU 点表，手动读取或周期采集。写入默认关闭 |
+| [组态大屏](docs/组态大屏.md) | 使用内置模板或空白画布，拖放组件并绑定设备属性和视频通道 |
+| [规则编排](docs/规则编排.md) | 组合多个条件，配置告警与跨设备联动，试算并查看执行日志 |
+| [视频监控](docs/视频接入.md) 与 [录像回放](docs/录像回放.md) | 接入 RTSP、MJPEG 或 HTTP 快照，手动录制无声短片，按告警时刻定位已有录像 |
+| [OTA 固件管理](docs/OTA.md) | 按产品发布升级任务，由 HTTP 设备拉取、验包和上报结果。安装和回滚由设备端实现 |
+
+## 开发与验证
+
+在项目根目录运行 `npm.cmd test` 执行自动化测试。完整的视频测试需要 FFmpeg。修改前端后运行 `npm.cmd run build` 更新静态页面。更多日常操作见[使用说明](使用说明.txt)。
 
 访问 http://127.0.0.1:8787 。开发时可在第二个窗口运行 npm.cmd run dev，地址为 http://127.0.0.1:5173 ，接口代理至本地 8787。开发和编译后的页面共用后端数据，测试请用独立 IOT_DATA 目录。
 
@@ -53,10 +84,3 @@ npm.cmd start
 - [视频监控](docs/视频接入.md) 支持 RTSP、MJPEG 和周期快照，运行时使用 tools/ffmpeg.exe 或 FFMPEG_PATH。视频地址以密文写入数据库，若存在 data/video.key 须另外妥善保管。所有已登录账号均可看画面及抓拍。当前未提供 ONVIF、国标接入或云台控制。
 - [组态大屏](docs/组态大屏.md) 支持 3 套内置模板、空白画布、13 种组件和登录后分享。大屏、Modbus 点表、视频配置随 SQLite 快照备份，测试图通道和 Modbus 联调设备均独立于模拟车间。
 - 管理服务仍只在本机监听。Modbus 和视频模块由运行平台的电脑主动连接指定设备。Modbus 写入默认关闭，恢复快照时会恢复自动采集及权限配置，请先隔离现场设备，在确认地址、权限、点表与安全联锁后再接入。
-
-
-## 从 GitHub 安装
-
-使用 Node.js 24 或更新版本。在项目目录执行 `npm.cmd ci` 和 `npm.cmd run build`，再双击「启动平台.cmd」。首次访问时创建管理员。运行数据、备份、密钥和录像均保留在原电脑。
-
-仓库不包含 FFmpeg 可执行文件。若需使用视频测试图、RTSP 和录像功能，请将支持 MJPEG 和 libvpx 的 FFmpeg 安装为 `tools/ffmpeg.exe`，或设置环境变量 `FFMPEG_PATH` 指向本机程序。原电脑的版本和来源见 [组件说明](tools/组件说明.txt)。
